@@ -1,3 +1,6 @@
+2026-12-18 (12.35)
+	COMMON: add man pages
+
 2026-12-08 (12.35)
 	COMMON: improve plot function
 	CONSOLE: fix bug TEXTWIDTH
