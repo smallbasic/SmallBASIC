@@ -1,0 +1,117 @@
+.TH SBASIC "1" "DECEMBER 2026" "SmallBASIC 12.x" "User Commands"
+.SH NAME
+sbasic \- SmallBASIC console/terminal version
+.SH SYNOPSIS
+.B sbasic
+[\fI\,OPTION\/\fR...] [\fI\,FILE\/\fR] [\fI\,ARGS\/\fR...]
+.SH DESCRIPTION
+.B SmallBASIC
+is a fast and easy to learn BASIC language interpreter ideal for everyday calculations, scripts and prototypes. SmallBASIC includes trigonometric, matrices and algebra functions, a built in IDE, a powerful string library, system, sound, graphic commands and communication via serial or sockets along with structured programming syntax.
+.PP
+.B sbasic
+is the standard console/terminal interpreter. It supports text output and loadable C modules such as raylib or nuklear.
+.SH OPTIONS
+.TP
+.BR \-v ", " \-\-verbose
+Enable verbose output during compilation/parsing and execution, displaying memory and pass statistics.
+.TP
+.BR \-k ", " \-\-keywords
+Print a list of all built-in SmallBASIC keywords, procedures, and functions.
+.TP
+.BR \-f ", " \-\-no\-file\-access
+Disable file system read/write operations inside the running program for sandboxing or security purposes.
+.TP
+.BR \-x ", " \-\-gen\-sbx
+Compile the specified \fI.bas\fR source file into a bytecode executable (.sbx) without running it.
+.TP
+.BI \-m " "\fI\,PATH "\fR,\fP " \-\-module\-path= PATH
+Specify the directory path where external C-written loadable modules/plugins (e.g., raylib, nuklear) are located.
+.TP
+.BI \-s " "\fI\,FILE "\fR,\fP " \-\-decompile= FILE
+Decompile a bytecode .sbx file
+.TP
+.BI \-o " "\fI\,OPTION "\fR,\fP " \-\-option= OPTION
+Pass a predefined runtime option (equivalent to the \fBOPTION PREDEF\fR directive in the source code, such as \fBGRMODE\fR or \fBTEXTMODE\fR.
+.TP
+.BI \-c " "\fI\,CMD "\fR,\fP " \-\-cmd= CMD
+Set the \fBCOMMAND\fR built-in string variable to \fICMD\fR before executing the script.
+.TP
+.BR \-\- ", " \-\-stdin
+Read and execute SmallBASIC source code directly from standard input (\fIstdin\fR).
+.TP
+.BR \-h ", " \-\-help
+Display command-line usage information.
+
+.SH ENVIRONMENT
+.TP
+.B SBASICPATH
+Colon-separated list of directories searched when loading external SmallBASIC units (\fBIMPORT\fR / \fBUNIT\fR), included files or modules/plugins.
+
+.SH FILES
+.TP
+.I ~/.config/SmallBASIC/
+Directory storing user configuration, window state, recent files, and editor preferences.
+.TP
+.I *.bas
+Plain-text ASCII or UTF-8 SmallBASIC source files. Can be made directly executable on Unix-like systems using a
+shebang line: \fB#!/usr/bin/env sbasic\fR.
+.TP
+.I *.sbx
+Compiled SmallBASIC bytecode files generated via the \fB\-x\fR flag.
+.TP
+.I *.sbu
+Compiled SmallBASIC library unit files.
+
+.SH EXAMPLES
+Run a SmallBASIC script in the terminal:
+.RS
+.nf
+sbasic hello.bas
+.fi
+.RE
+.PP
+Run a SmallBASIC script in the terminal using a predefined module path
+.RS
+.nf
+sbasic -m./modules hello.bas
+.fi
+.RE
+.PP
+Pass command-line arguments to a script (accessible inside BASIC via the \fBCOMMAND\fR variable):
+.RS
+.nf
+sbasic process.bas input.txt --verbose
+.fi
+.RE
+.PP
+Execute a one-liner piped from standard input:
+.RS
+.nf
+echo 'FOR i = 1 TO 5 : PRINT i * 2 : NEXT' | sbasic --
+.fi
+.RE
+.PP
+
+.SH AUTHOR
+Originally created by Nicholas Christopoulos (1999). Maintained and developed by Chris Warren-Smith and contributors.
+
+.SH REPORTING BUGS
+Report bugs and issues at the official repository:
+.br
+.I https://github.com/smallbasic
+.PP
+or at the official forum:
+.br
+.I https://smallbasic.discourse.group
+
+.SH COPYRIGHT
+Copyright \(co 2001\-2026 Chris Warren-Smith and the SmallBASIC contributors. Copyright \(co 2000\-2001 Nicholas Christopoulos.
+.PP
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org>.
+.br
+This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.
+
+.SH SEE ALSO
+Official documentation and language reference:
+.br
+.I https://smallbasic.github.io

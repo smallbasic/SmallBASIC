@@ -12,6 +12,7 @@
 #include "common/pproc.h"
 #include "common/hashmap.h"
 #include "common/plugins.h"
+#include "include/var.h"
 #include "include/var_map.h"
 
 #define BUFFER_GROW_SIZE 64
@@ -121,6 +122,11 @@ int map_get_bool(var_p_t base, const char *name) {
 int map_get_int(var_p_t base, const char *name, int def) {
   var_p_t var = map_get(base, name);
   return var != NULL ? v_igetval(var) : def;
+}
+
+var_num_t map_get_num(var_p_t base, const char *name, var_num_t def) {
+  var_p_t var = map_get(base, name);
+  return var != NULL ? v_getval(var) : def;
 }
 
 const char *map_get_str(var_p_t base, const char *name) {

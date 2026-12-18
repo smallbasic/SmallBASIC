@@ -24,6 +24,7 @@ int map_to_int(const var_p_t var_p);
 int map_length(const var_p_t var_p);
 int map_get_bool(var_p_t base, const char *name);
 int map_get_int(var_p_t base, const char *name, int def);
+var_num_t map_get_num(var_p_t base, const char *name, var_num_t def);
 const char *map_get_str(var_p_t base, const char *name);
 var_p_t map_get(var_p_t base, const char *name);
 var_p_t map_elem_key(const var_p_t var_p, int index);
