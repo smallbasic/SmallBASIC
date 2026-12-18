@@ -1,0 +1,84 @@
+.TH SBASICW "1" "DECEMBER 2026" "SmallBASIC 12.x" "User Commands"
+.SH NAME
+sbasicw \- Web server with integrated SmallBASIC interpreter
+.SH SYNOPSIS
+.B sbasicw
+[\fI\,OPTION\/\fR...]
+.SH DESCRIPTION
+.B SmallBASIC
+is a fast and easy to learn BASIC language interpreter ideal for everyday calculations, scripts and prototypes. SmallBASIC includes trigonometric, matrices and algebra functions, a built in IDE, a powerful string library, system, sound, graphic commands and communication via serial or sockets along with structured programming syntax.
+.PP
+.B sbasicw
+is a web server with integrated SmallBASIC interpreter for serving static and dynamic web pages.
+.SH OPTIONS
+.TP
+.BR \-v ", " \-\-verbose
+Enable verbose output.
+.TP
+.BR \-f ", " \-\-file-permitted
+Permit file access for SmallBASIC programs.
+.TP
+.BR \-j ", " \-\-json-content
+Create JSON responses.
+.TP
+.BR \-x ", " \-\-no-execute
+Deactivate SmallBASIC program execution.
+.TP
+.BI \-c " "\fI\,CMD "\fR,\fP " \-\-cmd= CMD
+Set the \fBCOMMAND\fR built-in string variable to \fICMD\fR before executing the script.
+.TP
+.BI \-i " "\fI\,FILE "\fR,\fP " \-\-exec-bas= FILE
+Execute \fIFILE\fR.
+.TP
+.BI \-g " "\fI\,ARG "\fR,\fP " \-\-graphic-text= ARG
+If \fIARG\fR is TRUE output of PRINT will be rendered to the canvas (default setting).
+.TP
+.BI \-t " "\fI\,ARG "\fR,\fP " \-\-max-time= ARG
+Set time-out in milliseconds (default: 2000ms).
+.TP
+.BI \-m " "\fI\,PATH "\fR,\fP " \-\-module\-path= PATH
+Specify the directory path where external C-written loadable modules/plugins (e.g., raylib, nuklear) are located.
+.TP
+.BI \-p " "\fI\,ARG "\fR,\fP " \-\-port= ARG
+Set port (default: 8080).
+.TP
+.BI \-r " "\fI\,FILE "\fR,\fP " \-\-run= FILE
+Run \fIFILE\fR.
+.TP
+.BI \-e " "\fI\,ARG "\fR,\fP " \-\-height= ARG
+Set the height of the canvas in pixel.
+.TP
+.BI \-w " "\fI\,ARG "\fR,\fP " \-\-width= ARG
+Set the width of the canvas in pixel.
+.TP
+.BR \-h ", " \-\-help
+Display command-line usage information.
+
+.SH ENVIRONMENT
+.TP
+.B SBASICPATH
+Colon-separated list of directories searched when loading external SmallBASIC units (\fBIMPORT\fR / \fBUNIT\fR), included files or modules/plugins.
+
+.SH AUTHOR
+Originally created by Nicholas Christopoulos (1999). Maintained and developed by Chris Warren-Smith and contributors.
+
+.SH REPORTING BUGS
+Report bugs and issues at the official repository:
+.br
+.I https://github.com/smallbasic
+.PP
+or at the official forum:
+.br
+.I https://smallbasic.discourse.group
+
+.SH COPYRIGHT
+Copyright \(co 2001\-2026 Chris Warren-Smith and the SmallBASIC contributors. Copyright \(co 2000\-2001 Nicholas Christopoulos.
+.PP
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org>.
+.br
+This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.
+
+.SH SEE ALSO
+Official documentation and language reference:
+.br
+.I https://smallbasic.github.io

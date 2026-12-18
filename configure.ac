@@ -165,6 +165,10 @@ checkTermios() {
 }
 
 defaultConditionals() {
+   AM_CONDITIONAL([BUILD_CONSOLE],false)
+   AM_CONDITIONAL([BUILD_SDL],false)
+   AM_CONDITIONAL([BUILD_FLTK],false)
+   AM_CONDITIONAL([BUILD_WEB],false)
    AM_CONDITIONAL(WITH_CYGWIN_CONSOLE, false)
 }
 
@@ -253,7 +257,9 @@ buildSDL() {
    AC_DEFINE(_UnixOS, 1, [Building under Unix-like systems.])
    AC_DEFINE(IMPL_DEV_READ, 1, [Implement dev_read()])
    AC_DEFINE(IMPL_LOG_WRITE, 1, [Driver implements lwrite()])
-
+   
+   AM_CONDITIONAL([BUILD_SDL],true)
+   
    BUILD_SUBDIRS="src/common src/platform/sdl"
    AC_SUBST(BUILD_SUBDIRS)
    (cd src/platform/android/app/src/main/assets && xxd -i main.bas > ../../../../../../../src/platform/sdl/main_bas.h)
@@ -287,6 +293,7 @@ buildAndroid() {
 }
 
 buildConsole() {
+   defaultConditionals
    win32=no
    case "${host_os}" in
      *mingw* | pw32* | cygwin*)
@@ -341,11 +348,13 @@ buildConsole() {
       AC_SUBST(TEST_DIR)
    fi
 
+   AM_CONDITIONAL([BUILD_CONSOLE],true)
    AC_DEFINE(_CONSOLE, 1, [Defined for console build.])
    AC_SUBST(BUILD_SUBDIRS)
 }
 
 buildWeb() {
+   defaultConditionals
    if test $host_os = 'mingw32'; then
      TARGET="Building Ming32 Web server version."
      AC_DEFINE(__MINGW32__, 1, [as above])
@@ -368,6 +377,7 @@ buildWeb() {
 
    BUILD_SUBDIRS="src/common src/platform/web"
    AM_CONDITIONAL(WITH_CYGWIN_CONSOLE, false)
+   AM_CONDITIONAL([BUILD_WEB],true)
    AC_DEFINE(_UnixOS, 1, [Building under Unix like systems.])
    AC_DEFINE(IMPL_LOG_WRITE, 1, [Driver implements lwrite()])
    AC_DEFINE(USE_TERM_IO, 0, [dont use the termios library.])
@@ -472,10 +482,12 @@ buildFLTK() {
    AC_DEFINE(IMPL_DEV_READ, 1, [Implement dev_read()])
    AC_DEFINE(IMPL_LOG_WRITE, 1, [Driver implements lwrite()])
 
+   AM_CONDITIONAL([BUILD_FLTK],true)
+   
    BUILD_SUBDIRS="src/common src/platform/fltk"
    AC_SUBST(BUILD_SUBDIRS)
    AC_SUBST(FLTK_CXXFLAGS)
-
+   
    desktopentrydir='$(datarootdir)'/applications
    AC_SUBST(desktopentrydir)
 
