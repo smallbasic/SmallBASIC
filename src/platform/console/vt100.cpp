@@ -591,7 +591,7 @@ int vt100_cursorTextHeight(const char *str) {
 }
 
 int vt100_cursorTextWidth(const char *str) {
-  return 1;
+  return strlen(str);
 }
 
 int vt100_terminalEvents(int wait_flag, int *x, int *y) {

@@ -7,6 +7,20 @@
 
 SUBDIRS = @BUILD_SUBDIRS@
 
+dist_man_MANS = 
+if BUILD_CONSOLE
+dist_man_MANS += man/sbasic.1
+endif
+if BUILD_SDL
+dist_man_MANS += man/sbasicg.1
+endif
+if BUILD_FLTK
+dist_man_MANS += man/sbasici.1
+endif
+if BUILD_WEB
+dist_man_MANS += man/sbasicw.1
+endif
+
 deb:
 	fakeroot dpkg-buildpackage -b -uc -us
 

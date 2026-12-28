@@ -1,0 +1,74 @@
+.TH SBASICI "1" "DECEMBER 2026" "SmallBASIC 12.x" "User Commands"
+.SH NAME
+sbasici \- SmallBASIC FLTK version with integrated development environment
+.SH SYNOPSIS
+.B sbasici
+[\fI\,OPTION\/\fR...] [\fI\,FILE\/\fR]
+.SH DESCRIPTION
+.B SmallBASIC
+is a fast and easy to learn BASIC language interpreter ideal for everyday calculations, scripts and prototypes. SmallBASIC includes trigonometric, matrices and algebra functions, a built in IDE, a powerful string library, system, sound, graphic commands and communication via serial or sockets along with structured programming syntax.
+.PP
+.B sbasici
+is the SmallBASIC interpreter with graphical output using FLTK and a built-in IDE.
+.SH OPTIONS
+.TP
+.BR \-v
+Enable verbose output during compilation/parsing and execution, displaying memory and pass statistics.
+.TP
+.BI \-r " "\fI\,FILE
+Run the specified \fIFILE\fR immediately and exit automatically upon program completion. Will wait for post-execution pause screen.
+.TP
+.BI \-m " "\fI\,PATH
+Specify the directory path where external C-written loadable modules/plugins (e.g., raylib, nuklear) are located.
+.TP
+.BI \-e " "\fI\,FILE
+Open \fIFILE\fR in the built-in editor.
+.TP
+.BR \-n
+Non-interactive mode
+.TP
+.BR \-h
+Display command-line usage information.
+
+.SH ENVIRONMENT
+.TP
+.B SBASICPATH
+Colon-separated list of directories searched when loading external SmallBASIC units (\fBIMPORT\fR / \fBUNIT\fR), included files or modules/plugins.
+
+.SH FILES
+.TP
+.I ~/.config/SmallBASIC/
+Directory storing user configuration, window state, recent files, and editor preferences.
+.TP
+.I *.bas
+Plain-text ASCII or UTF-8 SmallBASIC source files. Can be made directly executable on Unix-like systems using a shebang line: \fB#!/usr/bin/env sbasic\fR.
+.TP
+.I *.sbx
+Compiled SmallBASIC bytecode files generated via the \fB\-x\fR flag.
+.TP
+.I *.sbu
+Compiled SmallBASIC library unit files.
+
+.SH AUTHOR
+Originally created by Nicholas Christopoulos (1999). Maintained and developed by Chris Warren-Smith and contributors.
+
+.SH REPORTING BUGS
+Report bugs and issues at the official repository:
+.br
+.I https://github.com/smallbasic
+.PP
+or at the official forum:
+.br
+.I https://smallbasic.discourse.group
+
+.SH COPYRIGHT
+Copyright \(co 2001\-2026 Chris Warren-Smith and the SmallBASIC contributors. Copyright \(co 2000\-2001 Nicholas Christopoulos.
+.PP
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org>.
+.br
+This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.
+
+.SH SEE ALSO
+Official documentation and language reference:
+.br
+.I https://smallbasic.github.io

@@ -1,7 +1,14 @@
-2026-10-04 (12.34)
+2026-12-18 (12.35)
+	COMMON: add man pages
+
+2026-12-08 (12.35)
+	COMMON: improve plot function
+	CONSOLE: fix bug TEXTWIDTH
+
+2026-10-04 (12.35)
 	COMMON: Fix min(), max() bug #134
 
-2026-09-26 (12.34)
+2026-09-26 (12.35)
 	TEENSY: Add flash and SD card file system
 	WINDOWS: Remove __p__environ warning when building
 

@@ -1,0 +1,137 @@
+.TH SBASICG "1" "NOVEMBER 2026" "SmallBASIC 12.x" "User Commands"
+.SH NAME
+sbasicg \- SmallBASIC SDL3 version with integrated development environment
+.SH SYNOPSIS
+.B sbasicg
+[\fI\,OPTION\/\fR...] [\fI\,FILE\/\fR] [\fI\,ARGS\/\fR...]
+.SH DESCRIPTION
+.B SmallBASIC
+is a fast and easy to learn BASIC language interpreter ideal for everyday calculations, scripts and prototypes. SmallBASIC includes trigonometric, matrices and algebra functions, a built in IDE, a powerful string library, system, sound, graphic commands and communication via serial or sockets along with structured programming syntax.
+.PP
+.B sbasicg
+is the SmallBASIC interpreter with graphical output using SDL3 and a built-in IDE.
+.SH OPTIONS
+.TP
+.BR \-v ", " \-\-verbose
+Enable verbose output during compilation/parsing and execution, displaying memory and pass statistics.
+.TP
+.BR \-k ", " \-\-keywords
+Print a list of all built-in SmallBASIC keywords, procedures, and functions.
+.TP
+.BI \-c " "\fI\,CMD "\fR,\fP " \-\-cmd= CMD
+Set the \fBCOMMAND\fR built-in string variable to \fICMD\fR before executing the script.
+.TP
+.BR \-f ", " \-\-font
+Select a font from the following list: "Envy Code R", "Source Code Pro", "Ubuntu Mono", "DejaVu Sans Mono",
+"FreeMono", "Liberation Mono", "Courier New"
+.TP
+.BI \-r " "\fI\,FILE "\fR,\fP " \-\-run= FILE
+Run the specified \fIFILE\fR immediately and exit automatically upon program completion. Will wait for post-execution pause screen.
+.TP
+.BI \-n " "\fI\,FILE "\fR,\fP " \-\-run-n-wait= FILE
+Run the specified \fIFILE\fR immediately and exit automatically upon program completion. Will not wait for post-execution pause screen.
+.TP
+.BI \-x " "\fI\,FILE "\fR,\fP " \-\-run-live= FILE
+Run the specified \fIFILE\fR immediately. Will wait after program completion and restart when a change in \fIFILE\fR is detected.
+.TP
+.BI \-m " "\fI\,PATH "\fR,\fP " \-\-module\-path= PATH
+Specify the directory path where external C-written loadable modules/plugins (e.g., raylib, nuklear) are located.
+.TP
+.BI \-e " "\fI\,FILE "\fR,\fP " \-\-edit= FILE
+Open \fIFILE\fR in the built-in editor.
+.TP
+.BI \-d " "\fI\,FILE "\fR,\fP " \-\-debug= FILE
+Run the specified \fIFILE\fR in debug mode.
+.TP
+.BI \-p " "\fI\,PORT "\fR,\fP " \-\-debugPort= PORT
+Set debug \fIPORT\fR.
+.TP
+.BR \-h ", " \-\-help
+Display command-line usage information.
+
+.SH ENVIRONMENT
+.TP
+.B SBASICPATH
+Colon-separated list of directories searched when loading external SmallBASIC units (\fBIMPORT\fR / \fBUNIT\fR), included files or modules/plugins.
+
+.SH FILES
+.TP
+.I ~/.config/SmallBASIC/
+Directory storing user configuration, window state, recent files, and editor preferences.
+.TP
+.I *.bas
+Plain-text ASCII or UTF-8 SmallBASIC source files. Can be made directly executable on Unix-like systems using a shebang line: \fB#!/usr/bin/env sbasic\fR.
+.TP
+.I *.sbx
+Compiled SmallBASIC bytecode files generated via the \fB\-x\fR flag.
+.TP
+.I *.sbu
+Compiled SmallBASIC library unit files.
+
+.SH EXAMPLES
+Open or run a SmallBASIC script (depending on EDITOR settings)
+.RS
+.nf
+sbasicg hello.bas
+.fi
+.RE
+.PP
+Open a SmallBASIC script in the editor (independent on EDITOR settings)
+.RS
+.nf
+sbasicg -e hello.bas
+.fi
+.RE
+.PP
+Run a SmallBASIC script (independent on EDITOR settings) and bypass pause-screen after program completion:
+.RS
+.nf
+sbasicg -n hello.bas
+.fi
+.RE
+.PP
+Run a SmallBASIC script using a predefined module path
+.RS
+.nf
+sbasic -m./modules hello.bas
+.fi
+.RE
+.PP
+Pass command-line arguments to a script (accessible inside BASIC via the \fBCOMMAND\fR variable):
+.RS
+.nf
+sbasic process.bas input.txt --verbose
+.fi
+.RE
+.PP
+Set font:
+.RS
+.nf
+sbasicg -font="Envy Code R" hello.bas
+.fi
+.RE
+.PP
+
+.SH AUTHOR
+Originally created by Nicholas Christopoulos (1999). Maintained and developed by Chris Warren-Smith and contributors.
+
+.SH REPORTING BUGS
+Report bugs and issues at the official repository:
+.br
+.I https://github.com/smallbasic
+.PP
+or at the official forum:
+.br
+.I https://smallbasic.discourse.group
+
+.SH COPYRIGHT
+Copyright \(co 2001\-2026 Chris Warren-Smith and the SmallBASIC contributors. Copyright \(co 2000\-2001 Nicholas Christopoulos.
+.PP
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org>.
+.br
+This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.
+
+.SH SEE ALSO
+Official documentation and language reference:
+.br
+.I https://smallbasic.github.io

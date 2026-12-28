@@ -104,11 +104,6 @@ void cmd_paint(void);
 void cmd_pen(void);
 void cmd_view(void);
 void cmd_window(void);
-void chart_draw(int x1, int y1, int x2, int y2, 
-                var_num_t *vals, 
-                int count, var_num_t *xvals, int xcount,
-                int chart, int marks);
-void cmd_chart_fstr(var_num_t v, char *buf);
 void cmd_chart(void);
 void cmd_drawpoly(void);
 var_t *par_getm3(void);
