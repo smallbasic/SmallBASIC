@@ -452,34 +452,75 @@ void map_write(const var_p_t var_p, int method, intptr_t handle) {
 // Process the next primative value
 //
 void map_set_primative(var_p_t dest, const char *s, int len) {
-  int value = 0;
-  int fract = 0;
-  int text = 0;
-  int sign = 1;
-  for (int i = 0; i < len && !text; i++) {
-    int n = s[i] - '0';
+  var_int_t value = 0;
+  char n;
+  int sign_flag = 0;
+  int start = 0;
+  int isInteger = 1;
+
+  // Convert decimal-int string to integer
+  if (s[0] == '-') {
+    sign_flag = 1;
+    start = 1;
+  }
+
+  for (unsigned int ii = start; ii < len; ii++) {
+    n = s[ii] - '0';
     if (n >= 0 && n <= 9) {
       value = value * 10 + n;
-    } else if (!fract && s[i] == '.') {
-      fract = 1;
-    } else if (s[i] == '-' && sign) {
-      sign = -1;
-    } else {
-      text = 1;
+      continue;
+    }
+    else {
+      isInteger = 0;
+      break;
     }
   }
-  if (text) {
-    if (len == 4 && strncasecmp(s, "true", len) == 0) {
-      v_setint(dest, 1);
-    } else if (len == 5 && strncasecmp(s, "false", len) == 0) {
-      v_setint(dest, 0);
-    } else {
-      v_setstrn(dest, s, len);
+
+  if (isInteger) {
+    if (sign_flag) {
+      value = -value;
     }
-  } else if (fract) {
-    v_setreal(dest, atof(s));
+    v_setint(dest, value);
+    return;
+  }
+
+  // convert hex/bin/oct-string to integer
+  char *pEnd = NULL;
+  if (len > 2 && (s[0] == '0' || s[0] == '&')) {
+    switch (s[1]) {
+    case 'x':
+    case 'X':
+      value = strtol(s + 2, &pEnd, 16);
+      break;
+    case 'b':
+    case 'B':
+      value = strtol(s + 2, &pEnd, 2);
+      break;
+    case 'o':
+    case 'O':
+      value = strtol(s + 2, &pEnd, 8);
+      break;
+    }
+    if (pEnd - s == len) {
+      v_setint(dest, value);
+      return;
+    }
+  }
+
+  // Convert real-string to double
+  double value_double = strtod(s, &pEnd);
+  if (pEnd - s == len) {
+    v_setreal(dest, value_double);
+    return;
+  }
+
+  // Convert non-number-string
+  if (len == 4 && strncasecmp(s, "true", len) == 0) {
+    v_setint(dest, 1);
+  } else if (len == 5 && strncasecmp(s, "false", len) == 0) {
+    v_setint(dest, 0);
   } else {
-    v_setint(dest, (var_int_t)sign * value);
+    v_setstrn(dest, s, len);
   }
 }
 
