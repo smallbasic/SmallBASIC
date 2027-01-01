@@ -1,0 +1,2 @@
+s = {a: 10, b: 10.0022, c: 1.1e-3 , d:"s12", e: 0xaAFf, f: 0b1101, g: 0o703, h: 0XAAfF, i: 0B1101, j: 0O703, k: -12, l: "-12-2", m: &xAaFf, n: &b1101, o: &o703, p: &Xaaff, q: &B1101, r: &O703, s:0gAAFF, t: -1.1e-3, u: 1e0.5, v:[1,2], w:{a: 10, b:1.1e-3, c:0xaaff}}
+print s
